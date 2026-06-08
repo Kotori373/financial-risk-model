@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>金融风控智能分析系统</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="panel input-panel">
+          <div class="panel-head">
+            <p class="eyebrow">Financial Risk AI</p>
+            <h1>金融风控智能分析系统</h1>
+          </div>
+
+          <form id="riskForm" class="form">
+            <label>
+              年龄
+              <input name="age" type="number" min="18" max="80" value="32" required />
+            </label>
+
+            <label>
+              月收入
+              <input name="monthly_income" type="number" min="1" value="8000" required />
+            </label>
+
+            <label>
+              负债收入比 (%)
+              <input name="debt_ratio" type="number" min="0" max="100" value="62" required />
+            </label>
+
+            <label>
+              近 6 个月逾期次数
+              <input name="overdue_count" type="number" min="0" max="24" value="2" required />
+            </label>
+
+            <label>
+              收入稳定性
+              <select name="income_stability">
+                <option>收入稳定</option>
+                <option selected>收入波动较大</option>
+                <option>收入来源单一</option>
+                <option>收入证明与流水存在差异</option>
+              </select>
+            </label>
+
+            <label>
+              交易特征
+              <select name="transaction_feature">
+                <option>交易正常</option>
+                <option selected>大额资金快进快出</option>
+                <option>短时间多笔转账</option>
+                <option>夜间集中提现</option>
+                <option>交易金额与收入明显不匹配</option>
+              </select>
+            </label>
+
+            <button type="submit" id="submitBtn">开始分析</button>
+          </form>
+        </aside>
+
+        <section class="panel result-panel">
+          <div class="result-head">
+            <div>
+              <p class="eyebrow">Analysis Result</p>
+              <h2>风险评估结果</h2>
+            </div>
+            <span id="statusBadge" class="badge idle">待分析</span>
+          </div>
+
+          <div class="risk-card">
+            <p>风险等级</p>
+            <strong id="riskLevel">-</strong>
+          </div>
+
+          <div class="section-block">
+            <h3>主要原因</h3>
+            <ol id="reasons"></ol>
+          </div>
+
+          <div class="section-block">
+            <h3>审核建议</h3>
+            <p id="suggestion">提交客户信息后，将在这里展示模型生成的审核建议。</p>
+          </div>
+
+          <details class="raw-box">
+            <summary>模型原始输出</summary>
+            <pre id="rawText"></pre>
+          </details>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

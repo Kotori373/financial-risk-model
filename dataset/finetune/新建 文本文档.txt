@@ -1,0 +1,3 @@
+llamafactory-cli train finetune/qwen25_1_5b_lora_sft.yaml
+
+conda activate llamafactory311
